@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Assessment</title>
+    <link rel="stylesheet" href="autism_assessment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Inline styles to ensure emoji selection works */
+        .emoji-option {
+            cursor: pointer !important;
+            display: inline-block !important;
+            position: relative !important;
+            z-index: 100 !important;
+            padding: 10px !important;
+            border-radius: 10px !important;
+            transition: none !important; /* Disable transitions temporarily */
+        }
+        .emoji-option.selected {
+            background-color: #134E4A !important;
+            color: white !important;
+        }
+        /* Make emojis more clickable */
+        .emoji-scale {
+            margin: 20px auto !important;
+            padding: 10px !important;
+            border: 1px solid #ddd !important;
+            border-radius: 10px !important;
+        }
+    </style>
+</head>
+<body>
+    <a href="assessment.html" class="button-link" style="position: absolute; left: 10px; top: 10px; font-size: 14px; padding: 5px 10px;">← Back</a>
+    <h1>Self Assessment</h1>
+    
+    <!-- Emoji Legend -->
+    <div class="emoji-legend">
+        <div><span class="emoji">😄</span><div class="label">Strongly Disagree</div></div>
+        <div><span class="emoji">🙂</span><div class="label">Disagree</div></div>
+        <div><span class="emoji">😐</span><div class="label">Neutral</div></div>
+        <div><span class="emoji">😕</span><div class="label">Agree</div></div>
+        <div><span class="emoji">😣</span><div class="label">Strongly Agree</div></div>
+    </div>
+
+    <div id="self-questions" class="question-container">
+        <div class="question">
+            <p>1. Do you find it difficult to maintain eye contact during conversations?</p>
+            <div class="emoji-scale" id="q1-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q1')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q1')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q1')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q1')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q1')">😄</div>
+            </div>
+            <div class="selected-label" id="q1-label">Selected: None</div>
+            <input type="hidden" id="q1" value="3">
+        </div>
+        
+        <div class="question">
+            <p>2. Do you often feel anxious in social situations?</p>
+            <div class="emoji-scale" id="q2-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q2')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q2')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q2')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q2')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q2')">😄</div>
+            </div>
+            <div class="selected-label" id="q2-label">Selected: None</div>
+            <input type="hidden" id="q2" value="3">
+        </div>
+        
+        <div class="question">
+            <p>3. Do you have trouble understanding non-verbal cues, such as body language?</p>
+            <div class="emoji-scale" id="q3-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q3')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q3')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q3')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q3')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q3')">😄</div>
+            </div>
+            <div class="selected-label" id="q3-label">Selected: None</div>
+            <input type="hidden" id="q3" value="3">
+        </div>
+        
+        <div class="question">
+            <p>4. Do you find it hard to make small talk or engage in casual conversations?</p>
+            <div class="emoji-scale" id="q4-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q4')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q4')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q4')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q4')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q4')">😄</div>
+            </div>
+            <div class="selected-label" id="q4-label">Selected: None</div>
+            <input type="hidden" id="q4" value="3">
+        </div>
+        
+        <div class="question">
+            <p>5. Do you often prefer spending time alone rather than with others?</p>
+            <div class="emoji-scale" id="q5-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q5')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q5')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q5')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q5')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q5')">😄</div>
+            </div>
+            <div class="selected-label" id="q5-label">Selected: None</div>
+            <input type="hidden" id="q5" value="3">
+        </div>
+        
+        <div class="question">
+            <p>6. Do you have strong interests or hobbies that you focus on excessively?</p>
+            <div class="emoji-scale" id="q6-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q6')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q6')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q6')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q6')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q6')">😄</div>
+            </div>
+            <div class="selected-label" id="q6-label">Selected: None</div>
+            <input type="hidden" id="q6" value="3">
+        </div>
+        
+        <div class="question">
+            <p>7. Do you find it difficult to adjust to changes in routine or environment?</p>
+            <div class="emoji-scale" id="q7-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q7')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q7')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q7')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q7')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q7')">😄</div>
+            </div>
+            <div class="selected-label" id="q7-label">Selected: None</div>
+            <input type="hidden" id="q7" value="3">
+        </div>
+        
+        <div class="question">
+            <p>8. Do you engage in repetitive behaviors or movements, such as hand-flapping or rocking?</p>
+            <div class="emoji-scale" id="q8-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q8')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q8')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q8')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q8')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q8')">😄</div>
+            </div>
+            <div class="selected-label" id="q8-label">Selected: None</div>
+            <input type="hidden" id="q8" value="3">
+        </div>
+        
+        <div class="question">
+            <p>9. Do you struggle with understanding abstract concepts or jokes?</p>
+            <div class="emoji-scale" id="q9-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q9')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q9')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q9')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q9')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q9')">😄</div>
+            </div>
+            <div class="selected-label" id="q9-label">Selected: None</div>
+            <input type="hidden" id="q9" value="3">
+        </div>
+        
+        <div class="question">
+            <p>10. Do you have a heightened sensitivity to sensory stimuli, such as lights, sounds, or textures?</p>
+            <div class="emoji-scale" id="q10-scale">
+                <div class="emoji-option" data-value="5" data-label="Strongly Agree" onclick="selectEmoji(this, 'q10')">😣</div>
+                <div class="emoji-option" data-value="4" data-label="Agree" onclick="selectEmoji(this, 'q10')">😕</div>
+                <div class="emoji-option" data-value="3" data-label="Neutral" onclick="selectEmoji(this, 'q10')">😐</div>
+                <div class="emoji-option" data-value="2" data-label="Disagree" onclick="selectEmoji(this, 'q10')">🙂</div>
+                <div class="emoji-option" data-value="1" data-label="Strongly Disagree" onclick="selectEmoji(this, 'q10')">😄</div>
+            </div>
+            <div class="selected-label" id="q10-label">Selected: None</div>
+            <input type="hidden" id="q10" value="3">
+        </div>
+
+        <button class="submit-btn" onclick="calculateScore('self')">Submit Assessment</button>
+        
+        <!-- Result Section -->
+        <div class="result">
+            <!-- Result will be displayed here after calculation -->
+        </div>
+    </div>
+    <script>
+        // Direct inline function for emoji selection
+        function selectEmoji(element, questionId) {
+            console.log("Direct inline click on emoji for " + questionId);
+            
+            // Find the parent scale
+            const scale = element.closest('.emoji-scale');
+            if (!scale) return;
+            
+            // Get all options in this scale
+            const options = scale.querySelectorAll('.emoji-option');
+            
+            // Remove selected class from all options
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+                opt.style.backgroundColor = '';
+                opt.style.color = '';
+            });
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            element.style.backgroundColor = '#134E4A';
+            element.style.color = 'white';
+            
+            // Update label
+            const label = document.getElementById(`${questionId}-label`);
+            const hiddenInput = document.getElementById(questionId);
+            
+            if (label) {
+                label.textContent = `Selected: ${element.getAttribute('data-label')}`;
+            }
+            
+            if (hiddenInput) {
+                hiddenInput.value = element.getAttribute('data-value');
+                console.log(`Updated value for ${questionId} to ${element.getAttribute('data-value')}`);
+            }
+        }
+        
+        // Define calculateScore function directly in the HTML
+        function calculateScore(type) {
+            console.log(`Calculating score for ${type} assessment`);
+            let totalScore = 0;
+            const numQuestions = 10;
+            
+            for (let i = 1; i <= numQuestions; i++) {
+                const questionId = `q${i}${type === 'child' ? '-c' : ''}`;
+                const question = document.getElementById(questionId);
+                if (question) {
+                    totalScore += parseInt(question.value || 0);
+                    console.log(`Question ${questionId}: ${question.value}`);
+                } else {
+                    console.log(`Question element ${questionId} not found`);
+                }
+            }
+
+            console.log(`Total score: ${totalScore}`);
+
+            // Determine the result based on the total score
+            let resultText = '';
+            if (totalScore <= 15) {
+                resultText = "Your responses suggest that autism is less likely.";
+            } else if (totalScore <= 30) {
+                resultText = "Your responses suggest some characteristics of autism. Further assessment is recommended.";
+            } else {
+                resultText = "Your responses suggest a higher likelihood of autism. A professional assessment is strongly recommended.";
+            }
+
+            // Show the result
+            const resultContainer = document.querySelector('.result');
+            if (resultContainer) {
+                resultContainer.style.display = 'block';
+                resultContainer.innerHTML = `<h2>Assessment Results</h2><p>Total Score: ${totalScore}/50</p><p>${resultText}</p>`;
+                
+                // Add disclaimer
+                resultContainer.innerHTML += `<div class="disclaimer"><p><strong>Disclaimer:</strong> This assessment is not a diagnostic tool. It is designed for informational purposes only. Please consult with a healthcare professional for proper diagnosis and treatment.</p></div>`;
+                
+                // Scroll to result
+                resultContainer.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                console.log('Result container not found');
+            }
+        }
+    </script>
+    <script src="autism_assessment.js"></script>
+</body>
+</html>
+

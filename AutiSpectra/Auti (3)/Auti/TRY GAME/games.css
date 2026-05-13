@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #FFFFFF;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 0 100px 0; /* Added bottom padding for whitespace */
+  font-family: 'Bricolage Grotesque', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  flex-direction: column;
+}
+
+/* Back button styling */
+.back-button-container {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 100;
+  align-self: flex-start;
+}
+
+.back-button {
+  display: inline-block;
+  background-color: #134E4A;
+  color: white;
+  padding: 10px 20px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #0D3330;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header styling */
+.header {
+  text-align: center;
+  margin-top: 80px;
+  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.header h1 {
+  font-size: 70px;
+  font-weight: 700;
+  color: #134E4A;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.header p {
+  font-size: 24px;
+  color: #6B7280;
+  max-width: 1000px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  text-align: center;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 52px;
+  }
+}
+
+/* Container adjustment */
+.container {
+  margin-top: 40px; /* Increased top margin to compensate for removed separator */
+}
+
+.container {
+  position: relative;
+  width: 1160px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  transform-style: preserve-3d;
+  perspective: 500px;
+  margin: auto;
+  margin-bottom: 80px; /* Added bottom margin */
+}
+
+/* Make anchor tags inherit box styling */
+.container a.box {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+  width: 275px;
+  height: 275px;
+  background: #000;
+  transition: 0.5s;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  margin-right: 15px;
+  margin-top: 45px;
+}
+
+.container:hover a.box {
+  transform: rotateY(25deg);
+}
+
+.container a.box:hover ~ a.box {
+  transform: rotateY(-25deg);
+}
+
+.container a.box:hover {
+  transform: rotateY(0deg) scale(1.25);
+  z-index: 1;
+  box-shadow: 0 25px 40px #00373E;
+}
+
+.container a.box .imgBx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.container a.box .imgBx:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+ background: linear-gradient(
+  180deg,
+  rgba(19, 78, 74, 0.4) 0%,
+  rgba(0, 0, 0, 0.85) 100%
+);
+
+
+  z-index: 1;
+  opacity: 0;
+  transition: 0.5s;
+  mix-blend-mode: multiply;
+}
+
+
+.container a.box:hover .imgBx:before {
+  opacity: 100;
+}
+
+.container a.box .imgBx img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.container a.box .content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  padding: 20px;
+  align-items: flex-end;
+  box-sizing: border-box;
+}
+
+/* Container content styling */
+.container a.box .content h2 {
+  color: #fff !important;
+  transition: 0.5s;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transform: translateY(200px);
+  transition-delay: 0.3s;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+}
+
+.container a.box:hover .content h2 {
+  transform: translateY(0px);
+}
+
+.container a.box .content p {
+  color: #fff !important;
+  transition: 0.5s;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  transform: translateY(200px);
+  transition-delay: 0.4s;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+}
+
+.container a.box:hover .content p {
+  transform: translateY(0px);
+}
+
+/* Add a global rule to ensure the font is applied everywhere */
+* {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+
+
+
+/* Shine effect pseudo element */
+.container a.box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;          /* Start off to the left */
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+/* Keyframes for shine animation */
+@keyframes shineMove {
+  0% {
+    left: -75%;
+    opacity: 0;
+  }
+  50% {
+    left: 125%;
+    opacity: 1;
+  }
+  100% {
+    left: 125%;
+    opacity: 0;
+  }
+}
+
+/* Trigger shine on hover */
+.container a.box:hover::before {
+  opacity: 1;
+  animation: shineMove 1s ease forwards;
+}

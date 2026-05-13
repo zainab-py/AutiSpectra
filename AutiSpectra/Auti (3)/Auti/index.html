@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autispectra - Navigation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { 
+            font-family: 'Bricolage Grotesque', sans-serif; 
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Figma Grid System: 1440px frame, 12 columns, 100px margins, 40px gutters */
+        .container {
+            width: 1440px;
+            margin: 0 auto;
+            padding-left: 50px;  /* Reduced from 100px */
+            padding-right: 50px; /* Reduced from 100px */
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+        
+        /* Logo: 90px font size, font-weight 900 */
+        .logo {
+            font-size: 90px;
+            font-weight: 900;
+            line-height: 1;
+            color: #000000;
+            grid-column: 1 / 7;
+        }
+        
+        /* Navigation: 18px font size, aligned to right */
+        .navigation {
+            grid-column: 7 / 13;
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+        }
+        
+        .nav-item {
+    font-size: 18px;
+    font-weight: 500;
+    color: #374151;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.2s ease, background-color 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.nav-item:hover {
+    color: #000000;
+    background-color: #F9E6D0;  /* subtle background highlight */
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+        
+        .nav-item:hover {
+            color: #000000;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 1440px) {
+            .container {
+                width: 100%;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .logo {
+                font-size: 60px;
+            }
+            
+            .nav-item {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr auto;
+                gap: 20px;
+            }
+            
+            .logo {
+                grid-column: 1;
+                font-size: 40px;
+            }
+            
+            .navigation {
+                grid-column: 2;
+                gap: 20px;
+            }
+            
+            .nav-item {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <header class="w-full py-8">
+        <div class="container">
+            <div class="grid-container">
+                <div class="logo">Autispectra</div>
+                <nav class="navigation">
+                    <a href="#" class="nav-item">Home</a>
+                    <a href="#services" class="nav-item">Services</a>
+                    <a href="#review" class="nav-item">Reviews</a>
+                    <a href="#contact" class="nav-item">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+ <!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-rectangle">
+      <div class="wrapper">
+        <div class="hero-content">
+          <h1 class="hero-title">Embracing Every Child's Unique Journey</h1>
+          <p class="hero-subtitle">Supporting Neurodivergent Children and Their Families.</p>
+          <a href="#services" class="hero-button">Get Started</a>
+        </div>
+        <!-- If you have illustrations, they go here -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+ <section class="services-section" id="services">
+<section class="services-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="services-header">
+      <p class="services-label">Your Kit</p>
+      <h2 class="services-title">Understand Your Child</h2>
+      <p class="services-subtitle">Discover expert guidance for a healthier and a happy child.</p>
+    </div>
+
+    <!-- Services Layout -->
+  
+<div class="services-layout">
+  <!-- Row 1: Two small rectangles -->
+  <div class="services-row">
+    <!-- First small rectangle with image on right -->
+    <div class="service-rectangle-small">
+      <div class="service-content-with-image">
+        <div class="text-content">
+          <h3 class="service-title">Autism Prediction</h3>
+          <p class="service-description-short">
+            Autism Prediction uses ML models to identify early signs of autism. Early detection helps families access timely interventions, improving outcomes for children.
+          </p>
+          <div class="dropdown">
+            <button id="dropBtn1" class="service-button" aria-haspopup="true" aria-expanded="false">
+              Learn More▼
+            </button>
+            <div id="dropdownMenu1" class="dropdown-content hidden" role="menu" aria-label="Options menu">
+              <a href="ml-assess.html" class="service-button" role="menuitem">ML Assess</a>
+              <button class="service-button" role="menuitem" onclick="goToPage('assessment/assessment/assessment.html')">NeuroQuiz</button>
+            </div>
+          </div>
+        </div>
+        <!-- Decorative rectangle with image -->
+        <div class="decorative-rectangle">
+          <img src="image/Illustration_10.png" alt="Decorative illustration" class="rectangle-image">
+        </div>
+      </div>
+    </div>
+
+    <!-- Second small rectangle (unchanged) -->
+    <div class="service-rectangle-small">
+      <div class="service-content-with-image">
+        <div class="text-content">
+          <h3 class="service-title">Speech Therapy</h3>
+          <p class="service-description-short">
+            Our Speech Therapy program helps individuals improve communication skills, build confidence, and express themselves effectively through personalized, evidence-based techniques.
+          </p>
+          <button class="service-button">Learn More</button>
+        </div>
+        <!-- Decorative rectangle with image -->
+        <div class="decorative-rectangle">
+          <img src="image/illustration_3.png" alt="Decorative illustration" class="rectangle-image">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Row 2: One large rectangle -->
+<div class="services-row">
+  <div class="service-rectangle-large">
+    <div class="service-content-with-image">
+      <div class="text-content">
+        <h3 class="service-title">Cognitive Game Training</h3>
+        <p class="service-description-large">
+          Cognitive Training Games are engaging, science-based activities designed to improve focus, memory, problem-solving, and social skills in individuals with neurodevelopmental disorders. Fun and effective, they empower growth through play.
+        </p>
+        <a href="TRY GAME\G.html" class="service-button">Learn More</a>
+      </div>
+      <!-- Decorative rectangle for large service box -->
+      <div class="decorative-rectangle-large">
+        <img src="image/Illustration_7.png" alt="Cognitive Game Training illustration" class="large-rectangle-image">
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- Row 3: Two small rectangles -->
+<div class="services-row">
+  <div class="service-rectangle-small">
+    <div class="service-content-with-image">
+      <div class="text-content">
+        <h3 class="service-title">Food & Diet Plan</h3>
+        <p class="service-description-short">
+          Our tailored Food & Diet Plans are designed to support the unique nutritional needs of individuals with neurodevelopmental disorders, promoting overall health, focus, and well-being.
+        </p>
+        <a href="#" class="service-button">Learn More</a>
+      </div>
+      <!-- Decorative rectangle with image -->
+      <div class="decorative-rectangle">
+        <img src="image/Illustration_5.png" alt="Food & Diet Plan illustration" class="rectangle-image">
+      </div>
+    </div>
+  </div>
+  <div class="service-rectangle-small">
+    <div class="service-content-with-image">
+      <div class="text-content">
+        <h3 class="service-title">Wellness Planner</h3>
+        <p class="service-description-short">
+          The Wellness Planner & Scheduler helps individuals and caregivers manage routines, therapies and self-care with ease. Stay on track and achieve goals with personalized planning tools.
+        </p>
+        <a href="#" class="service-button">Learn More</a>
+      </div>
+      <!-- Decorative rectangle with image -->
+      <div class="decorative-rectangle">
+        <img src="image/Illustration_4.png" alt="Wellness Planner illustration" class="rectangle-image">
+      </div>
+    </div>
+  </div>
+</div>
+
+     <!-- Row 4: One large rectangle -->
+<div class="services-row">
+  <div class="service-rectangle-large">
+    <div class="service-content-with-image">
+      <div class="text-content">
+        <h3 class="service-title">Adaptive Learning Paths</h3>
+        <p class="service-description-large">
+          The Adaptive Learning Paths feature uses machine learning to personalize tasks based on each child's unique progress. It ensures that every activity is tailored to their current abilities and needs, making learning more engaging, effective, and supportive.
+        </p>
+        <a href="#" class="service-button">Learn More</a>
+      </div>
+      <!-- Decorative rectangle for large service box -->
+      <div class="decorative-rectangle-large">
+        <img src="image/Illustration_6.png" alt="Adaptive Learning Paths illustration" class="large-rectangle-image">
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+</section>
+<!-- Review Section -->
+ <section class="review-section" id="review">
+<section class="bg-white py-16 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-gray-600 uppercase tracking-wider text-sm mb-2">Feedback</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-teal-900 mb-6">
+        What Our Clients<br />Are Saying
+      </h2>
+      <p class="text-gray-700 max-w-2xl mx-auto">
+        Positive experiences from users who have benefited from therapy or wellness programs.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="review-card bg-[#faebd7] text-gray-800">
+        <p class="mb-6">
+          "Solus made it so easy to find the right therapist for me. The sessions have truly transformed my mindset, and I feel more in control of my emotions than ever before!"
+        </p>
+        <p class="font-medium text-gray-700">— Anna R., 32</p>
+      </div>
+      <div class="review-card bg-teal-900 text-white">
+        <p class="mb-6">
+          "I was struggling with stress and anxiety, but the mindfulness programs on Solus have helped me regain balance. I finally feel like I'm prioritizing my mental well-being."
+        </p>
+        <p class="font-medium">— Mark S., 41</p>
+      </div>
+      <div class="review-card bg-[#faebd7] text-gray-800">
+        <p class="mb-6">
+          "Thanks to Solus, I was able to establish a daily routine with ease. The wellness planner is a game changer for me and my child."
+        </p>
+        <p class="font-medium text-gray-700">— Priya K., 29</p>
+      </div>
+    </div>
+    <div class="flex justify-center mt-8 gap-2">
+      <button class="w-3 h-3 rounded-full bg-teal-900 transition-transform hover:scale-125" aria-label="Page 1"></button>
+      <button class="w-3 h-3 rounded-full bg-teal-200 transition-transform hover:scale-125 hover:bg-teal-300" aria-label="Page 2"></button>
+      <button class="w-3 h-3 rounded-full bg-teal-200 transition-transform hover:scale-125 hover:bg-teal-300" aria-label="Page 3"></button>
+    </div>
+  </div>
+</section>
+</section>
+<!--contact-->
+<!--contact-->
+<section class="Contacts" id="contact">
+  <h2 class="contact-label">Get in Touch</h2>
+  <h1 class="contact-title">We're Here to Support You</h1>
+  <p class="contact-subtitle">
+    Whether you have questions, need help getting started, or want to learn more — reach out anytime.
+  </p>
+
+  <div class="contact-content">
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h3 class="form-title">Submit Your Feedback</h3>
+      <form id="feedback-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name" required />
+        
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your email (optional)" />
+        
+        <label for="message">Feedback</label>
+        <textarea id="message" rows="5" placeholder="Your feedback" required></textarea>
+        
+        <button type="submit">Submit</button>
+      </form>
+      <p id="status"></p>
+    </div>
+
+    <!-- Contact Info / Footer -->
+    <div class="contact-info">
+      <div class="info-section">
+        <h4>Autispectra</h4>
+        <p class="menu">About</p>
+        <p class="menu">Services</p>
+        <p class="menu">Therapists</p>
+        <p class="menu">Resources</p>
+        <p class="menu">Contact</p>
+      </div>
+
+      <div class="info-section">
+        <h4>Social</h4>
+        <p>Instagram</p>
+        <p>Facebook</p>
+        <p>YouTube</p>
+        <p>LinkedIn</p>
+      </div>
+
+      <div class="info-section">
+        <h4>Links</h4>
+        <p>Terms of Use</p>
+        <p>Privacy Policy</p>
+      </div>
+
+      <p class="copyright">© 2035 Autispectra. All rights reserved.</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3"></script>
+<script src="feedback.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
